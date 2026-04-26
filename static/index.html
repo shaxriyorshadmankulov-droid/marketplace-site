@@ -1,30 +1,69 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Market</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shaxriyor Market</title>
+  <style>
+    body {font-family:sans-serif; padding:15px; background:#f5f5f5;}
+    .card {background:white; padding:15px; margin:10px 0; border-radius:10px;}
+    button {padding:8px 12px; border:none; border-radius:6px; background:#0a84ff; color:white;}
+    .cart {position:fixed; bottom:0; left:0; right:0; background:white; padding:10px; border-top:1px solid #ccc;}
+  </style>
 </head>
-<body style="font-family:sans-serif; padding:20px;">
+<body>
 
-<h1>🛒 Shaxriyor Market</h1>
+<h2>🛒 Shaxriyor Market</h2>
+<p>📞 +998 91 778 26 81</p>
 
-<p>📞 Telefon: +998 91 778 26 81</p>
+<div id="products"></div>
 
-<hr>
-
-<h2>Mahsulotlar</h2>
-
-<div style="border:1px solid #ccc; padding:10px; margin:10px 0;">
-  <h3>Parfum 1</h3>
-  <p>Narxi: 150.000 so‘m</p>
-  <button>➕ Savatga qo‘shish</button>
+<div class="cart">
+  <b>🧺 Savat:</b>
+  <span id="cartCount">0</span> ta |
+  <span id="total">0</span> so‘m
 </div>
 
-<div style="border:1px solid #ccc; padding:10px; margin:10px 0;">
-  <h3>Parfum 2</h3>
-  <p>Narxi: 200.000 so‘m</p>
-  <button>➕ Savatga qo‘shish</button>
-</div>
+<script>
+const products = [
+  {id:1, name:"Parfum 1", price:150000},
+  {id:2, name:"Parfum 2", price:200000},
+  {id:3, name:"Parfum 3", price:180000}
+];
+
+let cart = [];
+
+function renderProducts(){
+  let html = "";
+  products.forEach(p=>{
+    html += `
+    <div class="card">
+      <h3>${p.name}</h3>
+      <p>${p.price} so‘m</p>
+      <button onclick="addToCart(${p.id})">➕ Qo‘shish</button>
+    </div>`;
+  });
+  document.getElementById("products").innerHTML = html;
+}
+
+function addToCart(id){
+  cart.push(id);
+  updateCart();
+}
+
+function updateCart(){
+  document.getElementById("cartCount").innerText = cart.length;
+
+  let total = 0;
+  cart.forEach(id=>{
+    let p = products.find(x=>x.id===id);
+    total += p.price;
+  });
+
+  document.getElementById("total").innerText = total;
+}
+
+renderProducts();
+</script>
 
 </body>
 </html>
